@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil - Autenticación JWT</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    .profile-info {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .profile-info h2 {
+      color: #28a745;
+      margin-bottom: 10px;
+    }
+
+    .profile-info p {
+      color: #555;
+      margin: 5px 0;
+    }
+
+    .loading {
+      color: #667eea;
+      font-size: 18px;
+    }
+
+    .error {
+      color: #dc3545;
+      background: #f8d7da;
+      border: 1px solid #f5c6cb;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+      margin: 10px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .logout-btn {
+      background: #dc3545;
+    }
+
+    .logout-btn:hover {
+      background: #c82333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>👤 Mi Perfil</h1>
+
+    <div id="loading" class="loading">
+      ⏳ Cargando perfil...
+    </div>
+
+    <div id="profile" class="profile-info" style="display: none;">
+      <h2>✅ Acceso Concedido</h2>
+      <p><strong>Usuario:</strong> <span id="username"></span></p>
+      <p><strong>Rol:</strong> <span id="role"></span></p>
+    </div>
+
+    <div id="error" class="error" style="display: none;">
+      <p id="errorMessage"></p>
+    </div>
+
+    <button id="refreshBtn">Actualizar Perfil</button>
+    <button id="logoutBtn" class="logout-btn">Cerrar Sesión</button>
+  </div>
+
+  <script src="/client.js"></script>
+</body>
+</html>
